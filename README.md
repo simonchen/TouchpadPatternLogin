@@ -49,6 +49,13 @@ A lightweight, clean, green (portable) native Windows Credential Provider that a
 - **Manual Registry Removal** (if files were deleted before uninstalling):
   Remove the CLSID `{8A7B9C12-4E3D-4F5A-9B8C-1D2E3F4A5B6C}` under `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Authentication\Credential Providers` and `HKCR\CLSID` (also optionally remove `HKLM\SOFTWARE\TouchpadPatternLogin`).
 
+### 🛡️ Security & VirusTotal Verification
+
+- **Zero Network Access**: Verified by sandbox dynamic analysis—this software makes **zero network connections** (`Network comms: NOT FOUND`), contains no telemetry, and never transmits your credentials anywhere.
+- **Local DPAPI Encryption**: All pattern data and Windows credentials are encrypted locally using Windows native `CryptProtectData` (`CRYPTPROTECT_LOCAL_MACHINE`) and stored exclusively in your local `HKLM` registry.
+- **VirusTotal Scan Report**: [View Full VirusTotal Analysis (SHA-256: `576c2e9e...d0b8`)]([https://virustotal.com](https://www.virustotal.com/gui/file/576c2e9e28f6a0e50b05279dd86cc6b7856027f24bdb1fce1050f95fbd74d0b8/behavior))  
+  *Note: Clean across all 62 major antivirus engines (Microsoft Defender, Kaspersky, Bitdefender, ESET, etc.). The single heuristic flag from DeepInstinct (1/63) and the Sigma notice ("Unsigned DLL Loaded by Windows Utility") are expected false positives because this independent freeware binary is unsigned and registers a Windows Credential Provider DLL.*
+
 ### ⚠️ Disclaimer & Copyright (免责声明与版权)
 
 **Disclaimer (English)**  
@@ -100,7 +107,11 @@ Copyright © 2026 **simonchen (Envy Chen)**. All Rights Reserved.
 - **手动清理注册表**（若未卸载直接删除了文件）：
   删除注册表 `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Authentication\Credential Providers\{8A7B9C12-4E3D-4F5A-9B8C-1D2E3F4A5B6C}` 及 `HKCR\CLSID\{8A7B9C12-4E3D-4F5A-9B8C-1D2E3F4A5B6C}` 项即可（如需彻底清除配置还可删除 `HKLM\SOFTWARE\TouchpadPatternLogin`）。
 
----
+### 🛡️ 安全与无毒验证
+- **零联网行为**：经沙箱动态行为实测，本软件**无任何网络连接**（`Network comms: NOT FOUND`），无数据遥测，绝不会将您的密码上传至任何服务器。
+- **本地系统级加密**：所有九宫格图案与登录凭据均通过 Windows 原生 `CryptProtectData`（`CRYPTPROTECT_LOCAL_MACHINE`）加密后仅保存在本机 `HKLM` 注册表中。
+- **VirusTotal 公开查杀报告**：[点击查看完整 VirusTotal 检测报告]([https://virustotal.com](https://www.virustotal.com/gui/file/576c2e9e28f6a0e50b05279dd86cc6b7856027f24bdb1fce1050f95fbd74d0b8/behavior))  
+  *说明：Microsoft Defender、卡巴斯基、Bitdefender、ESET 等全部 62 款主流杀毒引擎均为绿灯通过。仅 DeepInstinct 的 1 项 AI 启发式提示（1/63）及沙箱的“加载未签名 DLL”提示，均因本个人免费工具未购买商业数字签名、且需注册系统锁屏插件 DLL 所致，属正常误报，可放心使用。*
 
 **免责声明（简体中文）**  
 本软件按**“现状”（AS IS）**免费提供，不附带任何明示或暗示的担保。由于本软件涉及 Windows 系统锁屏身份验证组件（`LogonUI`），在安装前请务必确保您牢记原 Windows 账户密码或 PIN 码作为备用解锁方式。因用户操作不当、遗忘密码或特殊系统环境兼容性导致的无法登录、数据丢失或其他损失，作者不承担任何法律或赔偿责任。
