@@ -1,7 +1,8 @@
 # Touchpad Pattern Login (Windows 触控板九宫格锁屏登录)
+<img width="202" height="59" alt="{B61196CF-53B7-4217-B5BD-121A2C9FBD70}" src="https://github.com/user-attachments/assets/ecf01579-e384-4852-b152-3fe09ce8ff73" />
 
 > **The first Android-style 3×3 gesture pattern unlock for Windows 10/11 Precision Touchpad—clean, fast, and portable.**
-<img width="474" height="280" alt="{160B7459-62BE-48C5-A0A5-4AC1F87CC6A8}" src="https://github.com/user-attachments/assets/96b4e601-5135-4337-87ef-edc30805c7d2" />
+<img width="474" height="280" alt="{160B7459-62BE-48C5-A0A5-4AC1F87CC6A8}" src="https://github.com/user-attachments/assets/96b4e601-5135-4337-87ef-edc30805c7d2" /> <img width="225" height="186" alt="{A766D70C-0356-447D-8141-8B4B7763FAE9}" src="https://github.com/user-attachments/assets/d09d33c8-e7d4-4dd0-9877-1ba51c695d71" />
 
 [English](#english) | [简体中文](#简体中文)
 
