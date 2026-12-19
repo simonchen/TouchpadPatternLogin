@@ -65,6 +65,7 @@ This software is provided **"AS IS"**, without warranty of any kind, express or 
 Copyright © 2026 **simonchen (Envy Chen)**. All Rights Reserved.  
 *Free for personal and non-commercial use. Redistribution without modification is permitted with attribution.*
 
+<hr />
 
 <a id="zh"></a>
 
