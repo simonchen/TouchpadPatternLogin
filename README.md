@@ -1,5 +1,5 @@
 # Touchpad Pattern Login (Windows 触控板九宫格锁屏登录)
-<img width="100" height="30" alt="{B61196CF-53B7-4217-B5BD-121A2C9FBD70}" src="https://github.com/user-attachments/assets/ecf01579-e384-4852-b152-3fe09ce8ff73" /> [![Latest Version](https://img.shields.io/badge/LatestVersion-v1.1-Green)](https://github.com/simonchen/TouchpadPatternLogin/releases) [![VirusTotal](https://img.shields.io/badge/Virustotal-Clean-Green)](https://www.virustotal.com/gui/file/2250d3ecc9ce6960018c9940039932ccd0d1ea2d453ad067455e08b02a3264a2/detection) ![Zero Network](https://img.shields.io/badge/Zero-network-Green)
+<img width="100" height="30" alt="{B61196CF-53B7-4217-B5BD-121A2C9FBD70}" src="https://github.com/user-attachments/assets/ecf01579-e384-4852-b152-3fe09ce8ff73" /> [![Latest Version](https://img.shields.io/badge/LatestVersion-v1.1-Green)](https://github.com/simonchen/TouchpadPatternLogin/releases) [![VirusTotal](https://img.shields.io/badge/Virustotal-Clean-Green)](https://www.virustotal.com/gui/file/1e5c032b61fc9414112c106343fe5440f073efbd2108dab9ae6206e0359ded9d/detection) ![Zero Network](https://img.shields.io/badge/Zero-network-Green)
 
 > **The first Android-style 3×3 gesture pattern unlock for Windows 10/11 Precision Touchpad—clean, fast, and portable.**
 
@@ -54,7 +54,7 @@ A lightweight, clean, green (portable) native Windows Credential Provider that a
 
 - **Zero Network Access**: Verified by sandbox dynamic analysis—this software makes **zero network connections** (`Network comms: NOT FOUND`), contains no telemetry, and never transmits your credentials anywhere.
 - **Local DPAPI Encryption**: All pattern data and Windows credentials are encrypted locally using Windows native `CryptProtectData` (`CRYPTPROTECT_LOCAL_MACHINE`) and stored exclusively in your local `HKLM` registry.
-- **VirusTotal Scan Report**: [View Full VirusTotal Analysis](https://www.virustotal.com/gui/file/2250d3ecc9ce6960018c9940039932ccd0d1ea2d453ad067455e08b02a3264a2/detection)
+- **VirusTotal Scan Report**: [View Full VirusTotal Analysis](https://www.virustotal.com/gui/file/1e5c032b61fc9414112c106343fe5440f073efbd2108dab9ae6206e0359ded9d/detection)
   *Note: Clean across all 62 major antivirus engines (Microsoft Defender, Kaspersky, Bitdefender, ESET, etc.). The single heuristic flag from DeepInstinct (1/63) and the Sigma notice ("Unsigned DLL Loaded by Windows Utility") are expected false positives because this independent freeware binary is unsigned and registers a Windows Credential Provider DLL.*
 
 ### ⚠️ Disclaimer & Copyright (免责声明与版权)
@@ -112,7 +112,7 @@ Copyright © 2026 **simonchen (Envy Chen)**. All Rights Reserved.
 ### 🛡️ 安全与无毒验证
 - **零联网行为**：经沙箱动态行为实测，本软件**无任何网络连接**（`Network comms: NOT FOUND`），无数据遥测，绝不会将您的密码上传至任何服务器。
 - **本地系统级加密**：所有九宫格图案与登录凭据均通过 Windows 原生 `CryptProtectData`（`CRYPTPROTECT_LOCAL_MACHINE`）加密后仅保存在本机 `HKLM` 注册表中。
-- **VirusTotal 公开查杀报告**：[点击查看完整 VirusTotal 检测报告](https://www.virustotal.com/gui/file/2250d3ecc9ce6960018c9940039932ccd0d1ea2d453ad067455e08b02a3264a2/detection)  
+- **VirusTotal 公开查杀报告**：[点击查看完整 VirusTotal 检测报告](https://www.virustotal.com/gui/file/1e5c032b61fc9414112c106343fe5440f073efbd2108dab9ae6206e0359ded9d/detection)  
   *说明：Microsoft Defender、卡巴斯基、Bitdefender、ESET 等全部 62 款主流杀毒引擎均为绿灯通过。仅 DeepInstinct 的 1 项 AI 启发式提示（1/63）及沙箱的“加载未签名 DLL”提示，均因本个人免费工具未购买商业数字签名、且需注册系统锁屏插件 DLL 所致，属正常误报，可放心使用。*
 
 **免责声明（简体中文）**  
