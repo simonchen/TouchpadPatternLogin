@@ -56,6 +56,13 @@ A lightweight, clean, green (portable) native Windows Credential Provider that a
 - **Customizable Feel**: Adjust node Snap Ratio (`1.5–4.0`) and Reset Delay (ms), and test your pattern accuracy in real time before locking.
 - **Bilingual UI**: Built-in instant toggle between English and Simplified Chinese (`中文 / English`).
 
+### Custom Lock-Screen Widgets & Plugin SDK
+
+**TouchpadPatternLogin** supports native C/C++ lock-screen widget plugins (`plugins\*.dll`) through a lightweight, pure-C ABI contract (`PatternWidgetSDK.h`). Plugins run inside the lock-screen overlay with isolated storage under `%ProgramData%\TouchpadPatternLogin\widgets\`.
+
+- **Official Reference Plugin**: Check out [`extension_CalWidget/`](https://github.com/simonchen/TouchpadPatternLogin/tree/main/extension_CalWidget) for the complete open-source implementation of the built-in **Calendar & TODO** widget (`CalendarWidget.dll`).
+- **Build Your Own**: Read the **[Widget Plugin Development Guide](https://github.com/simonchen/TouchpadPatternLogin/wiki)** to create and deploy custom lock-screen widgets.
+
 ### Troubleshooting & Safe Recovery
 - **Forgot pattern or need standard password**: On the Windows lock screen, select `Sign-in options` (or click the `Password` tile in the bottom-left corner) to sign in with your normal Windows password/PIN.
 - **Uninstall**: Run `TouchpadPatternConfig.exe` and click `Uninstall Plugin`.
