@@ -1,3 +1,11 @@
+# Touchpad Pattern Login (Windows 触控板九宫格锁屏登录)
+<img width="100" height="30" alt="{B61196CF-53B7-4217-B5BD-121A2C9FBD70}" src="https://github.com/user-attachments/assets/ecf01579-e384-4852-b152-3fe09ce8ff73" /> [![Latest Version](https://img.shields.io/badge/LatestVersion-v1.2-Green)](https://github.com/simonchen/TouchpadPatternLogin/releases) [![VirusTotal](https://img.shields.io/badge/Virustotal-Clean-Green)](https://www.virustotal.com/gui/file/53140c7a7b72d31485289e5a6ad3b0a04e93987d27ee3c09f31a6f130e5e6f1a/detection) ![Zero Network](https://img.shields.io/badge/Zero-network-Green)
+
+<img width="474" height="280" alt="{160B7459-62BE-48C5-A0A5-4AC1F87CC6A8}" src="https://github.com/user-attachments/assets/96b4e601-5135-4337-87ef-edc30805c7d2" /> <img width="225" height="186" alt="{A766D70C-0356-447D-8141-8B4B7763FAE9}" src="https://github.com/user-attachments/assets/d09d33c8-e7d4-4dd0-9877-1ba51c695d71" />
+
+[English](https://github.com/simonchen/TouchpadPatternLogin/tree/main/Readme.md) | [简体中文](https://github.com/simonchen/TouchpadPatternLogin/tree/main/Readme_zh.md)
+
+---
 
 一款轻量、纯粹、纯绿色免安装的原生 Windows 凭据提供程序（Credential Provider），支持在 Windows 锁屏界面直接通过**精密触控板**划出 3×3 九宫格图案解锁电脑（可选支持鼠标与触屏绘制）。
 
