@@ -45,6 +45,11 @@
 - **自定义手感与实时测试**：支持自由调节节点 **吸附半径倍率 (`1.5–4.0`)** 与 **复原超时 (`ms`)**，并可在配置界面随时切换至 **验证测试模式** 检验手感。
 - **中英双语界面**：右上角一键切换 **中文 / English**，配置工具与锁屏界面实时同步生效。
 
+### 定制锁屏小组件与插件开发（Plugin SDK）
+**TouchpadPatternLogin** 支持通过轻量级纯 C 风格 ABI 接口（`PatternWidgetSDK.h`）在锁屏界面加载原生 C/C++ 扩展小组件（`plugins\*.dll`），插件数据与系统凭据完全隔离，独立保存在 `%ProgramData%\TouchpadPatternLogin\widgets\`。
+- **官方开源示例插件**：参见 [`extension_CalWidget/`](https://github.com/simonchen/TouchpadPatternLogin/tree/main/extension_CalWidget) 目录，查看内置 **日历与待办 TODO** 小组件（`CalendarWidget.dll`）的完整源码与独立编译工程。
+- **插件开发文档**：查阅 **[插件开发指南（Widget Plugin Development Guide）](https://github.com/simonchen/TouchpadPatternLogin/wiki)**，快速开发并部署自定义锁屏微件。
+
 ### 应急恢复与卸载
 - **忘记图案或临时使用密码**：在 Windows 锁屏界面直接点击左下角的 **密码 / PIN** 登录选项，即可使用原系统密码正常进入桌面。
 - **标准卸载**：打开 `TouchpadPatternConfig.exe` 点击 **卸载锁屏插件** 即可彻底移除系统注册。
