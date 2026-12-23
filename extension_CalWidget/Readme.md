@@ -30,5 +30,5 @@ cmake -B build -A x64
 cmake --build build --config Release
 ```
 
-The compiled DLL will be output to `build/Release/plugins/CalendarWidget.dll`. For custom widget development details, refer to the [Widget Plugin Development Guide](https://github.com).
+The compiled DLL will be output to `build/Release/plugins/CalendarWidget.dll`. For custom widget development details, refer to the [Widget Plugin Development Guide]([https://github.com](https://github.com/simonchen/TouchpadPatternLogin/wiki)).
 
