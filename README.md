@@ -11,13 +11,11 @@
 
 A lightweight, clean, green (portable) native Windows Credential Provider that allows you to unlock your Windows PC by drawing a 3×3 pattern on your Precision Touchpad (with optional mouse & touchscreen support).
 
-
 ### Why TouchpadPatternLogin?
-
-- A True Native Replacement After Picture Password's Removal: With Microsoft phasing out built-in Picture Password in recent Windows 11/10 updates—and many laptops lacking a fingerprint reader or Windows Hello IR camera—there has been no native gesture-based sign-in option left on Windows. TouchpadPatternLogin fills that gap.
-- True System-Level Credential Provider (Not a Fake Screen Overlay): Unlike legacy desktop screen-locker utilities (such as 9Locker or WinForms overlays) that merely cover your desktop in user mode, this is a native Windows ICredentialProvider DLL running inside LogonUI on the Windows Secure Desktop. It works seamlessly at cold boot, after sleep/hibernate, and on Win + L lock screens.
-- Built Specifically for Precision Touchpads: Captures raw multi-touch coordinates directly via Windows Raw Input so you can draw your 3×3 Android-style pattern blindly on the touchpad without moving the cursor—with optional mouse and touchscreen support.
-- Zero Bloat, Zero Network, Hardware-Backed Encryption: Written in pure Win32 C++ with static linking (just two standalone binaries, zero .NET or VC++ runtime dependencies, no background services). Credentials are encrypted locally using Windows DPAPI (CryptProtectData) and never leave your machine.
+- **Native Replacement for Picture Password**: Fills the gap left by Windows removing Picture Password, offering gesture sign-in on laptops without fingerprint readers or Windows Hello cameras.
+- **True System-Level Credential Provider**: A native `ICredentialProvider` DLL running inside `LogonUI` on the Windows Secure Desktop—working reliably at cold boot, sleep/hibernate, and `Win + L` lock screens (not a user-mode screen overlay).
+- **Built for Precision Touchpads**: Captures raw multi-touch coordinates via Windows Raw Input for blind 3×3 pattern drawing without moving the cursor, with optional mouse and touchscreen support.
+- **Zero Bloat & Local DPAPI Encryption**: Pure static Win32 C++ with zero runtime dependencies, no background services, zero network access, and local Windows `CryptProtectData` encryption.
 
 ### Security & VirusTotal Verification
 
