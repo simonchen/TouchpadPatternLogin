@@ -19,11 +19,18 @@ A lightweight, clean, green (portable) native Windows Credential Provider that a
 - Built Specifically for Precision Touchpads: Captures raw multi-touch coordinates directly via Windows Raw Input so you can draw your 3×3 Android-style pattern blindly on the touchpad without moving the cursor—with optional mouse and touchscreen support.
 - Zero Bloat, Zero Network, Hardware-Backed Encryption: Written in pure Win32 C++ with static linking (just two standalone binaries, zero .NET or VC++ runtime dependencies, no background services). Credentials are encrypted locally using Windows DPAPI (CryptProtectData) and never leave your machine.
 
-### 🖥 System Requirements
+### Security & VirusTotal Verification
+
+- **Zero Network Access**: Verified by sandbox dynamic analysis—this software makes zero network connections (`Network comms: NOT FOUND`), contains no telemetry, and never transmits your credentials anywhere.
+- **Local DPAPI Encryption**: All pattern data and Windows credentials are encrypted locally using Windows native `CryptProtectData` (`CRYPTPROTECT_LOCAL_MACHINE`) and stored exclusively in your local `HKLM` registry.
+- **VirusTotal Scan Report**: [View Full VirusTotal Analysis](https://www.virustotal.com/gui/file/53140c7a7b72d31485289e5a6ad3b0a04e93987d27ee3c09f31a6f130e5e6f1a/detection)
+  *Note: Clean across all 62 major antivirus engines (Microsoft Defender, Kaspersky, Bitdefender, ESET, etc.). The single heuristic flag from DeepInstinct (1/63) and the Sigma notice ("Unsigned DLL Loaded by Windows Utility") are expected false positives because this independent freeware binary is unsigned and registers a Windows Credential Provider DLL.*
+  
+### System Requirements
 - **OS**: Windows 10 (version 1809 or later) / Windows 11 (`64-bit / x64`)
 - **Hardware**: A laptop with a `Windows Precision Touchpad` (recommended), or any PC with a mouse / touchscreen when Allow `Mouse/Touch Draw` is enabled.
 
-### ✨ Key Features
+### Key Features
 - **First-of-Its-Kind Android-Style Pattern Lock for Windows**: Brings intuitive mobile-style 3×3 gesture pattern unlocking natively to the Windows `LogonUI` lock screen (`Win + L`).
 - **Clean, Portable & Virus-Free**: 100% pure native C++ Win32 implementation with zero external runtime dependencies (no .NET or Visual C++ Redistributable needed), no background resident services, no telemetry/network access, and clean one-click uninstallation.
 - **Precision Touchpad & Pointer Support**: Captures Precision Touchpad gestures directly via Windows Raw Input (`HID`), or optionally enables `Allow Mouse/Touch Draw` for mouse and touchscreen devices.
@@ -31,13 +38,13 @@ A lightweight, clean, green (portable) native Windows Credential Provider that a
 - **Customizable Feel**: Adjust node Snap Ratio (`1.5–4.0`) and Reset Delay (ms), and test your pattern accuracy in real time before locking.
 - **Bilingual UI**: Built-in instant toggle between English and Simplified Chinese (`中文 / English`).
 
-### 📦 Package Contents
+### Package Contents
 - `TouchpadPatternConfig.exe` — Configuration & Credential Provider installer utility (Administrator privileges required).
 - `TouchpadPatternCP.dll` — Windows Credential Provider COM DLL loaded by `LogonUI.exe`.
 
 > **Important**: Keep both files in the same permanent folder (e.g., `C:\Program Files\TouchpadPatternLogin\`). Do not move or rename the folder after clicking **Install Plugin**, as Windows registers the DLL's absolute path.
 
-### 🚀 Quick Start
+### Quick Start
 1. Place `TouchpadPatternConfig.exe` and `TouchpadPatternCP.dll` in a permanent folder and run `TouchpadPatternConfig.exe` as Administrator.
 2. **Record Pattern**: In `Record New` mode, draw your unlock pattern twice on your touchpad (at least 4 nodes) until it turns green and confirms a match. *(Click **Reset Pattern** anytime to clear and draw a new one.)*
 3. **Enter Windows Credentials**:
@@ -49,20 +56,13 @@ A lightweight, clean, green (portable) native Windows Credential Provider that a
 5. Click **Save Encrypted Config**, then click `Install Plugin`.
 6. Press `Win + L` to test unlocking on the lock screen! *(Press `ESC` on the lock screen to hide the overlay, click the center pattern icon to bring it back, or switch to standard Password sign-in anytime.)*
 
-### 🛠 Troubleshooting & Safe Recovery
+### Troubleshooting & Safe Recovery
 - **Forgot pattern or need standard password**: On the Windows lock screen, select `Sign-in options` (or click the `Password` tile in the bottom-left corner) to sign in with your normal Windows password/PIN.
 - **Uninstall**: Run `TouchpadPatternConfig.exe` and click `Uninstall Plugin`.
 - **Manual Registry Removal** (if files were deleted before uninstalling):
   Remove the CLSID `{8A7B9C12-4E3D-4F5A-9B8C-1D2E3F4A5B6C}` under `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Authentication\Credential Providers` and `HKCR\CLSID` (also optionally remove `HKLM\SOFTWARE\TouchpadPatternLogin`).
 
-### 🛡️ Security & VirusTotal Verification
-
-- **Zero Network Access**: Verified by sandbox dynamic analysis—this software makes zero network connections (`Network comms: NOT FOUND`), contains no telemetry, and never transmits your credentials anywhere.
-- **Local DPAPI Encryption**: All pattern data and Windows credentials are encrypted locally using Windows native `CryptProtectData` (`CRYPTPROTECT_LOCAL_MACHINE`) and stored exclusively in your local `HKLM` registry.
-- **VirusTotal Scan Report**: [View Full VirusTotal Analysis](https://www.virustotal.com/gui/file/53140c7a7b72d31485289e5a6ad3b0a04e93987d27ee3c09f31a6f130e5e6f1a/detection)
-  *Note: Clean across all 62 major antivirus engines (Microsoft Defender, Kaspersky, Bitdefender, ESET, etc.). The single heuristic flag from DeepInstinct (1/63) and the Sigma notice ("Unsigned DLL Loaded by Windows Utility") are expected false positives because this independent freeware binary is unsigned and registers a Windows Credential Provider DLL.*
-
-### ⚠️ Disclaimer & Copyright (免责声明与版权)
+### Disclaimer & Copyright 
 
 **Disclaimer (English)**  
 This software is provided **"AS IS"**, without warranty of any kind, express or implied. Because this tool integrates with the Windows authentication subsystem (`LogonUI`), please ensure you always remember your standard Windows account password or PIN as a backup sign-in method before installing. The author shall not be held liable for any data loss, system lockout, or damages arising from the use or misuse of this software.
