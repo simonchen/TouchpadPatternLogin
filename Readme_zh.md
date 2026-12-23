@@ -1,5 +1,5 @@
 # Touchpad Pattern Login (Windows 触控板九宫格锁屏登录)
-<img width="100" height="30" alt="{B61196CF-53B7-4217-B5BD-121A2C9FBD70}" src="https://github.com/user-attachments/assets/ecf01579-e384-4852-b152-3fe09ce8ff73" /> [![Latest Version](https://img.shields.io/badge/LatestVersion-v2.0-Green)](https://github.com/simonchen/TouchpadPatternLogin/releases) [![VirusTotal](https://img.shields.io/badge/Virustotal-Clean-Green)](https://www.virustotal.com/gui/file/53140c7a7b72d31485289e5a6ad3b0a04e93987d27ee3c09f31a6f130e5e6f1a/detection) ![Zero Network](https://img.shields.io/badge/Zero-network-Green)
+<img width="100" height="30" alt="{B61196CF-53B7-4217-B5BD-121A2C9FBD70}" src="https://github.com/user-attachments/assets/ecf01579-e384-4852-b152-3fe09ce8ff73" /> [![Latest Version](https://img.shields.io/badge/LatestVersion-v2.0-Green)](https://github.com/simonchen/TouchpadPatternLogin/releases) [![VirusTotal](https://img.shields.io/badge/Virustotal-Clean-Green)](https://www.virustotal.com/gui/file/2a6c702c79a3d5e95d39cfebb97727c0fe9ad99a4690dc4655190dbee85ccd94/detection) ![Zero Network](https://img.shields.io/badge/Zero-network-Green)
 
 <img width="474" height="280" alt="{160B7459-62BE-48C5-A0A5-4AC1F87CC6A8}" src="https://github.com/user-attachments/assets/96b4e601-5135-4337-87ef-edc30805c7d2" /> <img width="225" height="186" alt="{A766D70C-0356-447D-8141-8B4B7763FAE9}" src="https://github.com/user-attachments/assets/d09d33c8-e7d4-4dd0-9877-1ba51c695d71" />
 
@@ -22,7 +22,7 @@
 ### 安全与无毒验证
 - **零联网行为**：经沙箱动态行为实测，本软件**无任何网络连接**（`Network comms: NOT FOUND`），无数据遥测，绝不会将您的密码上传至任何服务器。
 - **本地系统级加密**：所有九宫格图案与登录凭据均通过 Windows 原生 `CryptProtectData`（`CRYPTPROTECT_LOCAL_MACHINE`）加密后仅保存在本机 `HKLM` 注册表中。
-- **VirusTotal 公开查杀报告**：[点击查看完整 VirusTotal 检测报告](https://www.virustotal.com/gui/file/53140c7a7b72d31485289e5a6ad3b0a04e93987d27ee3c09f31a6f130e5e6f1a/detection)  
+- **VirusTotal 公开查杀报告**：[点击查看完整 VirusTotal 检测报告](https://www.virustotal.com/gui/file/2a6c702c79a3d5e95d39cfebb97727c0fe9ad99a4690dc4655190dbee85ccd94/detection)  
   *说明：Microsoft Defender、卡巴斯基、Bitdefender、ESET 等全部 62 款主流杀毒引擎均为绿灯通过。仅 DeepInstinct 的 1 项 AI 启发式提示（1/63）及沙箱的“加载未签名 DLL”提示，均因本个人免费工具未购买商业数字签名、且需注册系统锁屏插件 DLL 所致，属正常误报，可放心使用。*
 
 ### 发布包文件说明
