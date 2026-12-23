@@ -12,7 +12,7 @@
 A lightweight, clean, green (portable) native Windows Credential Provider that allows you to unlock your Windows PC by drawing a 3×3 pattern on your Precision Touchpad (with optional mouse & touchscreen support).
 
 
-## Why TouchpadPatternLogin?
+### Why TouchpadPatternLogin?
 
 - A True Native Replacement After Picture Password's Removal: With Microsoft phasing out built-in Picture Password in recent Windows 11/10 updates—and many laptops lacking a fingerprint reader or Windows Hello IR camera—there has been no native gesture-based sign-in option left on Windows. TouchpadPatternLogin fills that gap.
 - True System-Level Credential Provider (Not a Fake Screen Overlay): Unlike legacy desktop screen-locker utilities (such as 9Locker or WinForms overlays) that merely cover your desktop in user mode, this is a native Windows ICredentialProvider DLL running inside LogonUI on the Windows Secure Desktop. It works seamlessly at cold boot, after sleep/hibernate, and on Win + L lock screens.
