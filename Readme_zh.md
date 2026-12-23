@@ -53,6 +53,7 @@
 
 ### 定制锁屏小组件与插件开发（Plugin SDK）
 <img width="280" height="270" alt="{80764D72-319E-4E06-BC4C-A617F761E2A8}" src="https://github.com/user-attachments/assets/0d6e9312-ba3f-4cb0-b46f-017e1f125aa9" />    <img width="280" height="267" alt="{EDBE038E-F0C0-46DA-842C-9FD5CC751F59}" src="https://github.com/user-attachments/assets/281933d4-dd8a-4ac7-9838-4dcb2d28d789" />
+
 **TouchpadPatternLogin** 支持通过轻量级纯 C 风格 ABI 接口（`PatternWidgetSDK.h`）在锁屏界面加载原生 C/C++ 扩展小组件（`plugins\*.dll`），插件数据与系统凭据完全隔离，独立保存在 `%ProgramData%\TouchpadPatternLogin\widgets\`。
 - **官方开源示例插件**：参见 [`extension_CalWidget/`](https://github.com/simonchen/TouchpadPatternLogin/tree/main/extension_CalWidget) 目录，查看内置 **日历与待办 TODO** 小组件（`CalendarWidget.dll`）的完整源码与独立编译工程。
 - **插件开发文档**：查阅 **[插件开发指南（Widget Plugin Development Guide）](https://github.com/simonchen/TouchpadPatternLogin/wiki)**，快速开发并部署自定义锁屏微件。
