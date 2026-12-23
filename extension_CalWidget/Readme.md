@@ -1,6 +1,7 @@
 # Calendar & TODO Lock-Screen Widget
 
 An official open-source reference plugin for **TouchpadPatternLogin**, built on the pure-C **`PatternWidgetSDK.h`** ABI contract.
+<img width="280" height="270" alt="{80764D72-319E-4E06-BC4C-A617F761E2A8}" src="https://github.com/user-attachments/assets/0d6e9312-ba3f-4cb0-b46f-017e1f125aa9" />    <img width="280" height="267" alt="{EDBE038E-F0C0-46DA-842C-9FD5CC751F59}" src="https://github.com/user-attachments/assets/281933d4-dd8a-4ac7-9838-4dcb2d28d789" />
 
 ## Features
 
