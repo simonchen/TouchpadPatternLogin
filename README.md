@@ -57,7 +57,7 @@ A lightweight, clean, green (portable) native Windows Credential Provider that a
 - **Bilingual UI**: Built-in instant toggle between English and Simplified Chinese (`中文 / English`).
 
 ### Custom Lock-Screen Widgets & Plugin SDK
-
+<img width="280" height="270" alt="{80764D72-319E-4E06-BC4C-A617F761E2A8}" src="https://github.com/user-attachments/assets/0d6e9312-ba3f-4cb0-b46f-017e1f125aa9" />    <img width="280" height="267" alt="{EDBE038E-F0C0-46DA-842C-9FD5CC751F59}" src="https://github.com/user-attachments/assets/281933d4-dd8a-4ac7-9838-4dcb2d28d789" />
 **TouchpadPatternLogin** supports native C/C++ lock-screen widget plugins (`plugins\*.dll`) through a lightweight, pure-C ABI contract (`PatternWidgetSDK.h`). Plugins run inside the lock-screen overlay with isolated storage under `%ProgramData%\TouchpadPatternLogin\widgets\`.
 
 - **Official Reference Plugin**: Check out [`extension_CalWidget/`](https://github.com/simonchen/TouchpadPatternLogin/tree/main/extension_CalWidget) for the complete open-source implementation of the built-in **Calendar & TODO** widget (`CalendarWidget.dll`).
