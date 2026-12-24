@@ -1,5 +1,5 @@
 # Touchpad Pattern Login (Windows 触控板九宫格锁屏登录)
-<img width="100" height="30" alt="{B61196CF-53B7-4217-B5BD-121A2C9FBD70}" src="https://github.com/user-attachments/assets/ecf01579-e384-4852-b152-3fe09ce8ff73" /> [![Latest Version](https://img.shields.io/badge/LatestVersion-v2.0-Green)](https://github.com/simonchen/TouchpadPatternLogin/releases) [![VirusTotal](https://img.shields.io/badge/Virustotal-Clean-Green)](https://www.virustotal.com/gui/file/2a6c702c79a3d5e95d39cfebb97727c0fe9ad99a4690dc4655190dbee85ccd94/detection) ![Zero Network](https://img.shields.io/badge/Zero-network-Green)
+<img width="100" height="30" alt="{B61196CF-53B7-4217-B5BD-121A2C9FBD70}" src="https://github.com/user-attachments/assets/ecf01579-e384-4852-b152-3fe09ce8ff73" /> [![Latest Version](https://img.shields.io/badge/LatestVersion-v2.1-Green)](https://github.com/simonchen/TouchpadPatternLogin/releases) [![VirusTotal](https://img.shields.io/badge/Virustotal-Clean-Green)](https://www.virustotal.com/gui/file/806aa3d1267b1c0c75f14eb7fc45223a9993456dc10a12c277fb5c45e249a4e5/detection) ![Zero Network](https://img.shields.io/badge/Zero-network-Green)
 
 <img width="474" height="280" alt="{160B7459-62BE-48C5-A0A5-4AC1F87CC6A8}" src="https://github.com/user-attachments/assets/96b4e601-5135-4337-87ef-edc30805c7d2" /> <img width="225" height="186" alt="{A766D70C-0356-447D-8141-8B4B7763FAE9}" src="https://github.com/user-attachments/assets/d09d33c8-e7d4-4dd0-9877-1ba51c695d71" />
 
@@ -24,7 +24,7 @@
 - **零联网访问**：经沙箱动态行为分析验证，本软件不建立任何网络连接（`Network comms: NOT FOUND`），无任何遥测数据收集，绝不会向任何外部发送你的凭据信息。
 - **本地 DPAPI 硬件级加密**：所有九宫格图案与 Windows 账户凭据均通过系统原生 `CryptProtectData`（`CRYPTPROTECT_LOCAL_MACHINE`）加密后，仅保存在本机 `HKLM` 注册表中。
 - **Windows SmartScreen 拦截提示**：首次运行 `TouchpadPatternConfig.exe` 时，可能会触发 Microsoft Defender SmartScreen 的“已保护你的电脑 / 未知发布者”提示（因个人独立免费软件未购买昂贵的商业 EV 代码签名证书）。只需点击 **更多信息（More info）** -> **仍要运行（Run anyway）** 即可正常启动。
-- **VirusTotal 查杀报告**：[查看完整 VirusTotal 分析报告](https://www.virustotal.com/gui/file/2a6c702c79a3d5e95d39cfebb97727c0fe9ad99a4690dc4655190dbee85ccd94/detection)
+- **VirusTotal 查杀报告**：[查看完整 VirusTotal 分析报告](https://www.virustotal.com/gui/file/806aa3d1267b1c0c75f14eb7fc45223a9993456dc10a12c277fb5c45e249a4e5/detection)
   *说明：在全部 62 款主流杀毒引擎（Microsoft Defender、卡巴斯基、Bitdefender、ESET 等）中均显示纯净无毒。DeepInstinct 的单一启发式标记（1/63）以及 Sigma 提示（"Unsigned DLL Loaded by Windows Utility"）属于正常预期误报，因为本独立免费工具未购买商业签名证书且需向系统注册 Windows 凭据提供程序 DLL。*
 
 ### 发布包文件说明
