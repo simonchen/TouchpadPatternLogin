@@ -19,11 +19,13 @@
 - **操作系统**：Windows 10（1809 及以上版本）/ Windows 11（**64 位 / x64**）
 - **硬件要求**：配备 **Windows 精密触控板（Precision Touchpad）** 的笔记本电脑；勾选 **支持非触控绘图** 后亦可直接使用普通鼠标或触屏设备。
 
-### 安全与无毒验证
-- **零联网行为**：经沙箱动态行为实测，本软件**无任何网络连接**（`Network comms: NOT FOUND`），无数据遥测，绝不会将您的密码上传至任何服务器。
-- **本地系统级加密**：所有九宫格图案与登录凭据均通过 Windows 原生 `CryptProtectData`（`CRYPTPROTECT_LOCAL_MACHINE`）加密后仅保存在本机 `HKLM` 注册表中。
-- **VirusTotal 公开查杀报告**：[点击查看完整 VirusTotal 检测报告](https://www.virustotal.com/gui/file/2a6c702c79a3d5e95d39cfebb97727c0fe9ad99a4690dc4655190dbee85ccd94/detection)  
-  *说明：Microsoft Defender、卡巴斯基、Bitdefender、ESET 等全部 62 款主流杀毒引擎均为绿灯通过。仅 DeepInstinct 的 1 项 AI 启发式提示（1/63）及沙箱的“加载未签名 DLL”提示，均因本个人免费工具未购买商业数字签名、且需注册系统锁屏插件 DLL 所致，属正常误报，可放心使用。*
+### 安全与 VirusTotal 查杀验证
+
+- **零联网访问**：经沙箱动态行为分析验证，本软件不建立任何网络连接（`Network comms: NOT FOUND`），无任何遥测数据收集，绝不会向任何外部发送你的凭据信息。
+- **本地 DPAPI 硬件级加密**：所有九宫格图案与 Windows 账户凭据均通过系统原生 `CryptProtectData`（`CRYPTPROTECT_LOCAL_MACHINE`）加密后，仅保存在本机 `HKLM` 注册表中。
+- **Windows SmartScreen 拦截提示**：首次运行 `TouchpadPatternConfig.exe` 时，可能会触发 Microsoft Defender SmartScreen 的“已保护你的电脑 / 未知发布者”提示（因个人独立免费软件未购买昂贵的商业 EV 代码签名证书）。只需点击 **更多信息（More info）** -> **仍要运行（Run anyway）** 即可正常启动。
+- **VirusTotal 查杀报告**：[查看完整 VirusTotal 分析报告](https://www.virustotal.com/gui/file/2a6c702c79a3d5e95d39cfebb97727c0fe9ad99a4690dc4655190dbee85ccd94/detection)
+  *说明：在全部 62 款主流杀毒引擎（Microsoft Defender、卡巴斯基、Bitdefender、ESET 等）中均显示纯净无毒。DeepInstinct 的单一启发式标记（1/63）以及 Sigma 提示（"Unsigned DLL Loaded by Windows Utility"）属于正常预期误报，因为本独立免费工具未购买商业签名证书且需向系统注册 Windows 凭据提供程序 DLL。*
 
 ### 发布包文件说明
 - `TouchpadPatternConfig.exe` — 图形化配置与锁屏插件安装工具（需管理员权限运行）。
