@@ -21,6 +21,7 @@ A lightweight, clean, green (portable) native Windows Credential Provider that a
 
 - **Zero Network Access**: Verified by sandbox dynamic analysis—this software makes zero network connections (`Network comms: NOT FOUND`), contains no telemetry, and never transmits your credentials anywhere.
 - **Local DPAPI Encryption**: All pattern data and Windows credentials are encrypted locally using Windows native `CryptProtectData` (`CRYPTPROTECT_LOCAL_MACHINE`) and stored exclusively in your local `HKLM` registry.
+- **Windows SmartScreen Prompt**: When launching `TouchpadPatternConfig.exe` for the first time, Microsoft Defender SmartScreen may display an *"Unknown publisher"* warning (as it does not use an expensive commercial EV code-signing certificate). Click **More info** -> **Run anyway** to proceed.
 - **VirusTotal Scan Report**: [View Full VirusTotal Analysis](https://www.virustotal.com/gui/file/2a6c702c79a3d5e95d39cfebb97727c0fe9ad99a4690dc4655190dbee85ccd94/detection)
   *Note: Clean across all 62 major antivirus engines (Microsoft Defender, Kaspersky, Bitdefender, ESET, etc.). The single heuristic flag from DeepInstinct (1/63) and the Sigma notice ("Unsigned DLL Loaded by Windows Utility") are expected false positives because this independent freeware binary is unsigned and registers a Windows Credential Provider DLL.*
   
