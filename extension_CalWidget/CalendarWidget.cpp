@@ -6,11 +6,88 @@
 #include <cwchar>
 #include <algorithm>
 #include <commctrl.h>
+#include <windowsx.h>
 
 #pragma comment(lib, "comctl32.lib")
 
 namespace
 {
+    // In-process fallback clipboard buffer: ensures Cut/Copy/Paste works reliably
+    // even when Windows Secure Desktop (LogonUI) restricts system clipboard access.
+    std::wstring g_internalClipboard;
+
+    // Context menu command IDs for the native multiline TODO editor
+    enum EditMenuCmd : UINT_PTR
+    {
+        IDM_EDIT_UNDO      = 1,
+        IDM_EDIT_CUT       = 2,
+        IDM_EDIT_COPY      = 3,
+        IDM_EDIT_PASTE     = 4,
+        IDM_EDIT_DELETE    = 5,
+        IDM_EDIT_SELECTALL = 6
+    };
+
+    // Copies selected text from the EDIT control into the internal buffer (and system clipboard if allowed).
+    // Deletes the selection afterward when isCut is true.
+    void DoEditCutOrCopy(HWND hEdit, bool isCut)
+    {
+        DWORD start = 0, end = 0;
+        SendMessageW(hEdit, EM_GETSEL, reinterpret_cast<WPARAM>(&start), reinterpret_cast<LPARAM>(&end));
+        if (end <= start)
+            return;
+
+        int totalLen = GetWindowTextLengthW(hEdit);
+        std::wstring text(static_cast<size_t>(totalLen) + 1, L'\0');
+        GetWindowTextW(hEdit, &text[0], totalLen + 1);
+        g_internalClipboard = text.substr(start, end - start);
+
+        // Best-effort sync to the OS clipboard when permitted by the current desktop
+        if (OpenClipboard(hEdit))
+        {
+            EmptyClipboard();
+            size_t bytes = (g_internalClipboard.size() + 1) * sizeof(wchar_t);
+            HGLOBAL hMem = GlobalAlloc(GMEM_MOVEABLE, bytes);
+            if (hMem)
+            {
+                void *p = GlobalLock(hMem);
+                if (p)
+                {
+                    memcpy(p, g_internalClipboard.c_str(), bytes);
+                    GlobalUnlock(hMem);
+                }
+                SetClipboardData(CF_UNICODETEXT, hMem);
+            }
+            CloseClipboard();
+        }
+
+        if (isCut)
+            SendMessageW(hEdit, EM_REPLACESEL, TRUE, reinterpret_cast<LPARAM>(L""));
+    }
+
+    // Pastes text into the EDIT control from the OS clipboard (if accessible) or the internal fallback buffer.
+    void DoEditPaste(HWND hEdit)
+    {
+        std::wstring pasteText = g_internalClipboard;
+
+        // Prefer OS clipboard text if available and readable on the current desktop
+        if (OpenClipboard(hEdit))
+        {
+            HANDLE hData = GetClipboardData(CF_UNICODETEXT);
+            if (hData)
+            {
+                const wchar_t *psz = static_cast<const wchar_t *>(GlobalLock(hData));
+                if (psz && psz[0] != L'\0')
+                    pasteText = psz;
+                if (psz)
+                    GlobalUnlock(hData);
+            }
+            CloseClipboard();
+        }
+
+        if (!pasteText.empty())
+            SendMessageW(hEdit, EM_REPLACESEL, TRUE, reinterpret_cast<LPARAM>(pasteText.c_str()));
+    }
+
     enum class CalendarViewMode
     {
         MonthGrid = 0,
@@ -302,6 +379,70 @@ namespace
         {
             SaveCurrentEditorAndClose(false);
             RemoveWindowSubclass(hWnd, EditKeySubclassProc, 1);
+        }
+        if (uMsg == WM_KEYDOWN)
+        {
+            if (wParam == VK_ESCAPE)
+            {
+                SaveCurrentEditorAndClose(true);
+                return 0;
+            }
+            if (GetKeyState(VK_CONTROL) & 0x8000)
+            {
+                switch (wParam)
+                {
+                case 'A': SendMessageW(hWnd, EM_SETSEL, 0, -1); return 0;
+                case 'C': DoEditCutOrCopy(hWnd, false); return 0;
+                case 'X': DoEditCutOrCopy(hWnd, true); return 0;
+                case 'V': DoEditPaste(hWnd); return 0;
+                case 'Z': SendMessageW(hWnd, EM_UNDO, 0, 0); return 0;
+                default: break;
+                }
+            }
+        }
+        if (uMsg == WM_CONTEXTMENU)
+        {
+            POINT pt{ GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam) };
+            if (pt.x == -1 && pt.y == -1)
+            {
+                RECT rc{};
+                GetWindowRect(hWnd, &rc);
+                pt.x = (rc.left + rc.right) / 2;
+                pt.y = (rc.top + rc.bottom) / 2;
+            }
+
+            DWORD start = 0, end = 0;
+            SendMessageW(hWnd, EM_GETSEL, reinterpret_cast<WPARAM>(&start), reinterpret_cast<LPARAM>(&end));
+            bool hasSel = (end > start);
+            bool canUndo = (SendMessageW(hWnd, EM_CANUNDO, 0, 0) != 0);
+            int textLen = GetWindowTextLengthW(hWnd);
+            bool hasPaste = !g_internalClipboard.empty() || IsClipboardFormatAvailable(CF_UNICODETEXT);
+
+            bool isEn = (g_cal.api && g_cal.api->isEnglish);
+            HMENU hMenu = CreatePopupMenu();
+            AppendMenuW(hMenu, MF_STRING | (canUndo ? 0 : MF_GRAYED), IDM_EDIT_UNDO, isEn ? L"Undo\tCtrl+Z" : L"\x64A4\x9500\tCtrl+Z");
+            AppendMenuW(hMenu, MF_SEPARATOR, 0, nullptr);
+            AppendMenuW(hMenu, MF_STRING | (hasSel ? 0 : MF_GRAYED), IDM_EDIT_CUT, isEn ? L"Cut\tCtrl+X" : L"\x526A\x5207\tCtrl+X");
+            AppendMenuW(hMenu, MF_STRING | (hasSel ? 0 : MF_GRAYED), IDM_EDIT_COPY, isEn ? L"Copy\tCtrl+C" : L"\x590D\x5236\tCtrl+C");
+            AppendMenuW(hMenu, MF_STRING | (hasPaste ? 0 : MF_GRAYED), IDM_EDIT_PASTE, isEn ? L"Paste\tCtrl+V" : L"\x7C98\x8D34\tCtrl+V");
+            AppendMenuW(hMenu, MF_STRING | (hasSel ? 0 : MF_GRAYED), IDM_EDIT_DELETE, isEn ? L"Delete" : L"\x5220\x9664");
+            AppendMenuW(hMenu, MF_SEPARATOR, 0, nullptr);
+            AppendMenuW(hMenu, MF_STRING | (textLen > 0 ? 0 : MF_GRAYED), IDM_EDIT_SELECTALL, isEn ? L"Select All\tCtrl+A" : L"\x5168\x9009\tCtrl+A");
+
+            UINT cmd = TrackPopupMenu(hMenu, TPM_RETURNCMD | TPM_RIGHTBUTTON, pt.x, pt.y, 0, hWnd, nullptr);
+            DestroyMenu(hMenu);
+
+            switch (cmd)
+            {
+            case IDM_EDIT_UNDO:      SendMessageW(hWnd, EM_UNDO, 0, 0); break;
+            case IDM_EDIT_CUT:       DoEditCutOrCopy(hWnd, true); break;
+            case IDM_EDIT_COPY:      DoEditCutOrCopy(hWnd, false); break;
+            case IDM_EDIT_PASTE:     DoEditPaste(hWnd); break;
+            case IDM_EDIT_DELETE:    SendMessageW(hWnd, EM_REPLACESEL, TRUE, reinterpret_cast<LPARAM>(L"")); break;
+            case IDM_EDIT_SELECTALL: SendMessageW(hWnd, EM_SETSEL, 0, -1); break;
+            default: break;
+            }
+            return 0;
         }
         return DefSubclassProc(hWnd, uMsg, wParam, lParam);
     }
