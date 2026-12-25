@@ -710,23 +710,42 @@ namespace
             POINT pt{static_cast<short>(LOWORD(lParam)), static_cast<short>(HIWORD(lParam))};
             if (PtInRect(&g_cal.rcSlotDate, pt))
             {
+                // 若待办编辑器正打开，先自动保存并销毁原生 EDIT 控件，强制切回月历视图
+                if (g_cal.viewMode == CalendarViewMode::EventEditor || g_cal.hEditCtrl != nullptr)
+                {
+                    g_cal.returnToMonthAfterEdit = true;
+                    SaveCurrentEditorAndClose(true);
+                }
+
                 RefreshTodayDate();
                 g_cal.viewYear = g_cal.todayYear;
                 g_cal.viewMonth = g_cal.todayMonth;
                 g_cal.viewMode = CalendarViewMode::MonthGrid;
+
                 if (g_cal.api && g_cal.api->AcquireCenterCanvas)
                     g_cal.api->AcquireCenterCanvas(g_cal.hostCtx);
+                if (g_cal.api && g_cal.api->InvalidateCenterCanvas)
+                    g_cal.api->InvalidateCenterCanvas(g_cal.hostCtx);
                 return true;
             }
             if (!IsRectEmpty(&g_cal.rcSlotTodo) && PtInRect(&g_cal.rcSlotTodo, pt))
             {
                 RefreshTodayDate();
+                // 若当前已在编辑其他日期，先自动保存旧编辑内容再打开今日待办
+                if (g_cal.viewMode == CalendarViewMode::EventEditor || g_cal.hEditCtrl != nullptr)
+                {
+                    g_cal.returnToMonthAfterEdit = true;
+                    SaveCurrentEditorAndClose(true);
+                }
                 EnterEditorForDate(g_cal.todayYear, g_cal.todayMonth, g_cal.todayDay, false);
                 if (g_cal.api && g_cal.api->AcquireCenterCanvas)
                     g_cal.api->AcquireCenterCanvas(g_cal.hostCtx);
+                if (g_cal.api && g_cal.api->InvalidateCenterCanvas)
+                    g_cal.api->InvalidateCenterCanvas(g_cal.hostCtx);
                 return true;
             }
         }
+
         return false;
     }
 
