@@ -71,7 +71,7 @@ A lightweight, clean, green (portable) native Windows Credential Provider that a
 
 ### Disclaimer & Copyright 
 
-**Disclaimer (English)**  
+**Disclaimer**  
 This software is provided **"AS IS"**, without warranty of any kind, express or implied. Because this tool integrates with the Windows authentication subsystem (`LogonUI`), please ensure you always remember your standard Windows account password or PIN as a backup sign-in method before installing. The author shall not be held liable for any data loss, system lockout, or damages arising from the use or misuse of this software.
 
 **Copyright**  
