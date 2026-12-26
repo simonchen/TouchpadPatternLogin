@@ -69,12 +69,22 @@ A lightweight, clean, green (portable) native Windows Credential Provider that a
 - **Manual Registry Removal** (if files were deleted before uninstalling):
   Remove the CLSID `{8A7B9C12-4E3D-4F5A-9B8C-1D2E3F4A5B6C}` under `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Authentication\Credential Providers` and `HKCR\CLSID` (also optionally remove `HKLM\SOFTWARE\TouchpadPatternLogin`).
 
-### Disclaimer & Copyright 
+## Disclaimer & Copyright
 
-**Disclaimer**  
-This software is provided **"AS IS"**, without warranty of any kind, express or implied. Because this tool integrates with the Windows authentication subsystem (`LogonUI`), please ensure you always remember your standard Windows account password or PIN as a backup sign-in method before installing. The author shall not be held liable for any data loss, system lockout, or damages arising from the use or misuse of this software.
+### Disclaimer
+This software is provided "AS IS", without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose, and non-infringement. Because this tool integrates with the Windows authentication subsystem (`LogonUI`), please ensure you always remember your standard Windows account password or PIN as a backup sign-in method before installing. In no event shall the author be held liable for any data loss, system lockout, security breach, or direct/indirect damages arising from the use, modification, or inability to use this software.
 
-**Copyright**  
-Copyright © 2026 **simonchen (Envy Chen)**. All Rights Reserved.  
-*Free for personal and non-commercial use. Redistribution without modification is permitted with attribution.*
+### Copyright & License
+Copyright © 2026 simonchen (Envy Chen). All Rights Reserved.  
 
+1. **Permitted Use**  
+   You are granted a non-exclusive, non-transferable license to download, install, and use this software free of charge strictly for **personal, educational, and non-commercial purposes**.  
+
+2. **Redistribution**  
+   Unmodified copies of the original release packages may be redistributed non-commercially, provided that this copyright notice, disclaimer, and proper attribution to the original author are kept intact.  
+
+3. **Restrictions**  
+   Commercial use, paid distribution, bundling with third-party installers/software, and reverse engineering, decompiling, or disassembling the precompiled binaries are strictly prohibited without prior written permission from the author.  
+
+4. **Reservation of Rights**  
+   All rights not expressly granted herein are reserved by the copyright holder. 
